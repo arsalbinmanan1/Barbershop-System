@@ -48,7 +48,6 @@ interface WorkingHour {
 export default function AdminCreateBookingPage() {
   const [isLoading, setIsLoading] = useState(false)
   const [isSuccess, setIsSuccess] = useState(false)
-  const [selectedServices, setSelectedServices] = useState<string[]>([])
   const [services, setServices] = useState<Service[]>([])
   const [workingHours, setWorkingHours] = useState<WorkingHour[]>([])
   const [timeSlots, setTimeSlots] = useState<string[]>([])
@@ -158,16 +157,17 @@ export default function AdminCreateBookingPage() {
   }
 
   const toggleService = (serviceId: string) => {
-    const updatedServices = selectedServices.includes(serviceId)
-      ? selectedServices.filter(id => id !== serviceId)
-      : [...selectedServices, serviceId]
+    const currentServices = watchedServices || []
+    const updatedServices = currentServices.includes(serviceId)
+      ? currentServices.filter(id => id !== serviceId)
+      : [...currentServices, serviceId]
     
-    setSelectedServices(updatedServices)
     setValue('services', updatedServices)
   }
 
   const getSelectedServicesDetails = () => {
-    return services.filter(service => selectedServices.includes(service.id))
+    const currentServices = watchedServices || []
+    return services.filter(service => currentServices.includes(service.id))
   }
 
   const getTotalPrice = () => {
@@ -223,7 +223,6 @@ export default function AdminCreateBookingPage() {
       if (response.ok) {
         setIsSuccess(true)
         reset()
-        setSelectedServices([])
         // Redirect to bookings page after 2 seconds
         setTimeout(() => {
           router.push('/admin/bookings')
@@ -426,7 +425,7 @@ export default function AdminCreateBookingPage() {
                     <div
                       key={service.id}
                       className={`border rounded-lg p-4 cursor-pointer transition-all duration-200 ${
-                        selectedServices.includes(service.id)
+                        (watchedServices || []).includes(service.id)
                           ? 'border-blue-500 bg-blue-50'
                           : 'border-gray-200 hover:border-gray-300'
                       }`}
@@ -435,7 +434,7 @@ export default function AdminCreateBookingPage() {
                       <div className="flex items-center justify-between">
                         <div className="flex items-center space-x-3">
                           <Checkbox
-                            checked={selectedServices.includes(service.id)}
+                            checked={(watchedServices || []).includes(service.id)}
                           />
                           <div>
                             <h3 className="font-medium text-gray-900">{service.name}</h3>
@@ -514,7 +513,7 @@ export default function AdminCreateBookingPage() {
           </Card>
 
           {/* Booking Summary */}
-          {selectedServices.length > 0 && (
+          {(watchedServices || []).length > 0 && (
             <Card>
               <CardHeader>
                 <CardTitle>Booking Summary</CardTitle>
@@ -556,7 +555,7 @@ export default function AdminCreateBookingPage() {
             </Button>
             <Button
               type="submit"
-              disabled={isLoading || selectedServices.length === 0}
+              disabled={isLoading || (watchedServices || []).length === 0}
               className="bg-blue-600 hover:bg-blue-700"
             >
               {isLoading ? (
