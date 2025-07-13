@@ -9,7 +9,6 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
-import { Checkbox } from '@/components/ui/checkbox'
 import { AdminLayout } from '@/components/AdminLayout'
 import { CalendarDays, Clock, User, Mail, Phone, Scissors, Star, CheckCircle, AlertCircle, ArrowLeft, UserPlus } from 'lucide-react'
 
@@ -433,9 +432,15 @@ export default function AdminCreateBookingPage() {
                     >
                       <div className="flex items-center justify-between">
                         <div className="flex items-center space-x-3">
-                          <Checkbox
-                            checked={(watchedServices || []).includes(service.id)}
-                          />
+                          <div className={`w-5 h-5 rounded border-2 flex items-center justify-center transition-all ${
+                            (watchedServices || []).includes(service.id)
+                              ? 'bg-blue-600 border-blue-600'
+                              : 'border-gray-300'
+                          }`}>
+                            {(watchedServices || []).includes(service.id) && (
+                              <CheckCircle className="h-3 w-3 text-white" />
+                            )}
+                          </div>
                           <div>
                             <h3 className="font-medium text-gray-900">{service.name}</h3>
                             <p className="text-sm text-gray-500">{service.description}</p>
