@@ -10,7 +10,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Checkbox } from '@/components/ui/checkbox'
-import { CalendarDays, Clock, User, Mail, Phone, Scissors, Star, CheckCircle, AlertCircle, Calendar, Sparkles, Plus, Minus, Zap, Shield, Target, Flame, Crown } from 'lucide-react'
+import { CalendarDays, Clock, User, Mail, Phone, Scissors, Star, CheckCircle, AlertCircle, Calendar, Sparkles } from 'lucide-react'
 
 const bookingSchema = z.object({
   customerName: z.string().min(2, 'Name must be at least 2 characters'),
@@ -266,7 +266,7 @@ export default function BookPage() {
           <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-gradient-to-br from-amber-600 to-yellow-700 mb-4 animate-spin">
             <Calendar className="h-8 w-8 text-white" />
           </div>
-          <h2 className="text-2xl font-bold text-white mb-2">Loading Services...</h2>
+          <h2 className="text-xl sm:text-2xl font-bold text-white mb-2">Loading Services...</h2>
           <p className="text-gray-300">Please wait while we fetch available services and time slots</p>
         </div>
       </div>
@@ -275,22 +275,21 @@ export default function BookPage() {
 
   if (isSuccess) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-green-50 to-blue-50 flex items-center justify-center p-4 particle-background">
-        <div className="absolute inset-0 cyber-grid opacity-20"></div>
-        <Card className="w-full max-w-md text-center animate-rotate-in border-0 shadow-2xl glass-morphism">
+      <div className="min-h-screen bg-gradient-to-br from-green-50 to-blue-50 flex items-center justify-center p-4">
+        <Card className="w-full max-w-md text-center border-0 shadow-2xl">
           <CardHeader className="pb-8">
-            <div className="inline-flex items-center justify-center w-24 h-24 rounded-full bg-gradient-to-br from-green-400 to-emerald-600 mx-auto mb-8 animate-neon-glow">
-              <CheckCircle className="h-12 w-12 text-white" />
+            <div className="inline-flex items-center justify-center w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-gradient-to-br from-green-400 to-emerald-600 mx-auto mb-6">
+              <CheckCircle className="h-10 w-10 sm:h-12 sm:w-12 text-white" />
             </div>
-            <CardTitle className="text-3xl holographic-text">Booking Confirmed!</CardTitle>
-            <CardDescription className="text-gray-600 text-lg">
+            <CardTitle className="text-2xl sm:text-3xl font-bold text-gray-900">Booking Confirmed!</CardTitle>
+            <CardDescription className="text-gray-600 text-base sm:text-lg mt-2">
               Your appointment has been successfully booked. We've sent a confirmation email with all the details.
             </CardDescription>
           </CardHeader>
           <CardContent>
             <Button 
               onClick={() => setIsSuccess(false)} 
-              className="w-full futuristic-button magnetic-hover"
+              className="w-full h-12 bg-gradient-to-r from-amber-500 to-yellow-600 hover:from-amber-600 hover:to-yellow-700 text-white font-medium"
             >
               Book Another Appointment
             </Button>
@@ -301,461 +300,375 @@ export default function BookPage() {
   }
 
   return (
-    <div className="min-h-screen bg-black overflow-hidden">
-      {/* Hero Section */}
-      <section className="relative min-h-[60vh] flex items-center justify-center image-overlay particle-background">
+    <div className="min-h-screen bg-gray-900">
+      {/* Mobile-optimized Hero Section */}
+      <section className="relative min-h-[50vh] sm:min-h-[60vh] flex items-center justify-center">
         <Image
           src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80"
-          alt="Professional barbershop interior with vintage chairs and modern equipment"
+          alt="Professional barbershop interior"
           fill
           className="object-cover"
           priority
         />
-        {/* Fallback background */}
-        <div className="absolute inset-0 hero-fallback -z-10" />
-        <div className="absolute inset-0 cyber-grid opacity-40"></div>
+        <div className="absolute inset-0 bg-black/50" />
         
-        {/* Floating Neon Elements */}
-        <div className="absolute top-16 left-16 w-4 h-4 bg-amber-600 rounded-full animate-particle-float opacity-70" />
-        <div className="absolute top-32 right-24 w-3 h-3 bg-yellow-700 rounded-full animate-particle-float opacity-60" style={{animationDelay: '1s'}} />
-        <div className="absolute bottom-24 left-12 w-2 h-2 bg-orange-600 rounded-full animate-particle-float opacity-80" style={{animationDelay: '2s'}} />
-        <div className="absolute bottom-32 right-16 w-5 h-5 bg-amber-700 rounded-full animate-particle-float opacity-50" style={{animationDelay: '3s'}} />
-        
-        <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-white">
-          <div className="animate-float mb-8">
-            <div className="inline-flex items-center justify-center w-24 h-24 rounded-full glass-morphism animate-neon-glow">
-              <Calendar className="h-12 w-12 text-amber-500" />
+        <div className="relative z-10 max-w-4xl mx-auto px-4 text-center text-white">
+          <div className="mb-6">
+            <div className="inline-flex items-center justify-center w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-gradient-to-br from-amber-600 to-yellow-700 mb-4">
+              <Calendar className="h-8 w-8 sm:h-10 sm:w-10 text-white" />
             </div>
           </div>
           
-          <h1 className="text-5xl md:text-7xl font-bold mb-8 text-shadow animate-fade-in-scale">
-            Book Your <span className="holographic-text">Appointment</span>
+          <h1 className="text-3xl sm:text-4xl md:text-6xl font-bold mb-4 sm:mb-6">
+            Book Your <span className="text-amber-500">Appointment</span>
           </h1>
-          <p className="text-xl md:text-2xl text-gray-200 max-w-4xl mx-auto animate-fade-in-up stagger-1">
-            Schedule your visit with our <span className="holographic-text font-semibold">expert barbers</span>. 
-            Choose your preferred services, date, and time for the perfect grooming experience.
+          <p className="text-lg sm:text-xl text-gray-200 max-w-2xl mx-auto">
+            Schedule your visit with our expert barbers. Choose your services and preferred time.
           </p>
         </div>
       </section>
 
-      {/* Booking Section */}
-      <section className="py-20 bg-gradient-to-br from-gray-900 to-black relative overflow-hidden">
-        <div className="absolute inset-0 particle-background"></div>
-        <div className="absolute inset-0 bg-pattern-grid opacity-20"></div>
-        
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
-            {/* Services Showcase */}
-            <div className="animate-fade-in-left">
-              <div className="mb-12">
-                <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-gradient-to-br from-amber-600 to-yellow-700 mb-8 animate-rotate-in">
-                  <Sparkles className="h-10 w-10 text-white" />
-                </div>
-                <h2 className="text-4xl font-bold text-white mb-6 animate-fade-in-scale">
-                  Choose Your <span className="holographic-text">Services</span>
-                </h2>
-                <p className="text-gray-300 text-lg">
-                  Select multiple services to create your perfect grooming experience. Mix and match to save time.
-                </p>
-              </div>
-              
-              <div className="space-y-4">
-                {services.map((service, index) => (
-                  <Card 
-                    key={service.id} 
-                    className={`magnetic-hover cursor-pointer transition-all duration-300 animate-fade-in-scale stagger-${index + 1} border-0 shadow-xl ${
-                      selectedServices.includes(service.id) 
-                        ? 'neon-border bg-gradient-to-br from-cyan-50 to-blue-50 animate-neon-glow' 
-                        : 'glass-morphism hover:shadow-2xl'
-                    }`}
-                    onClick={() => toggleService(service.id)}
-                  >
-                    <CardHeader className="pb-4">
-                      <div className="flex items-center justify-between">
-                        <div className="flex items-center space-x-4">
-                          <div className={`w-16 h-16 rounded-full flex items-center justify-center ${
-                            selectedServices.includes(service.id) 
-                              ? 'bg-gradient-to-br from-cyan-400 to-blue-600 animate-neon-glow' 
-                              : 'bg-gray-700 border border-gray-600'
-                          } transition-all duration-300`}>
-                            {selectedServices.includes(service.id) ? (
-                              <CheckCircle className="h-8 w-8 text-white" />
-                            ) : (
-                              <Scissors className="h-8 w-8 text-gray-300" />
-                            )}
-                          </div>
-                          <div>
-                            <CardTitle className={`text-xl ${
-                              selectedServices.includes(service.id) ? 'holographic-text' : 'text-white'
-                            }`}>
-                              {service.name}
-                            </CardTitle>
-                            <CardDescription className="text-gray-300 text-base">
-                              {service.description}
-                            </CardDescription>
-                          </div>
-                        </div>
-                        <div className="text-right">
-                          <div className={`text-3xl font-bold ${
-                            selectedServices.includes(service.id) 
-                              ? 'text-transparent bg-gradient-to-r from-cyan-400 to-blue-600 bg-clip-text' 
-                              : 'text-white'
-                          }`}>
-                            ${service.price}
-                          </div>
-                          <div className="text-sm text-gray-400 flex items-center">
-                            <Clock className="h-3 w-3 mr-1" />
-                            {service.duration_minutes} min
-                          </div>
-                        </div>
-                      </div>
-                    </CardHeader>
-                    
-                    {service.features && (
-                      <CardContent className="pt-0">
-                        <div className="flex flex-wrap gap-2">
-                          {service.features.map((feature, idx) => (
-                            <span 
-                              key={idx} 
-                              className={`px-3 py-1 text-xs rounded-full ${
-                                selectedServices.includes(service.id) 
-                                  ? 'bg-gradient-to-r from-cyan-100 to-blue-100 text-cyan-600' 
-                                  : 'bg-gray-700 text-gray-300'
-                              }`}
-                            >
-                              {feature}
-                            </span>
-                          ))}
-                        </div>
-                      </CardContent>
-                    )}
-                  </Card>
-                ))}
-              </div>
-
-              {/* Enhanced Selected Services Summary */}
-              {selectedServices.length > 0 && (
-                <Card className="mt-8 border-0 shadow-2xl energy-field animate-fade-in-scale">
-                  <CardHeader>
-                    <CardTitle className="text-transparent bg-gradient-to-r from-amber-500 to-yellow-600 bg-clip-text flex items-center text-xl">
-                      <CheckCircle className="h-6 w-6 mr-3 text-amber-500" />
-                      Selected Services
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <div className="space-y-3 mb-6">
-                      {getSelectedServicesDetails().map((service) => (
-                        <div key={service.id} className="flex justify-between text-base font-medium">
-                          <span className="text-gray-300">{service.name}</span>
-                          <span className="text-amber-500">${service.price}</span>
-                        </div>
-                      ))}
-                    </div>
-                    <div className="border-t border-gray-600 pt-4">
-                      <div className="flex justify-between font-bold text-lg">
-                        <span className="text-gray-300">Total: {getTotalDuration()} minutes</span>
-                        <span className="text-transparent bg-gradient-to-r from-amber-500 to-yellow-600 bg-clip-text">${getTotalPrice()}</span>
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
-              )}
-              
-              {/* Enhanced Quick Info */}
-              <div className="mt-12 glass-morphism p-8 rounded-2xl shadow-2xl animate-fade-in-scale stagger-6">
-                <h3 className="text-2xl font-bold text-white mb-6 flex items-center">
-                  <Star className="h-6 w-6 text-amber-500 mr-3" />
-                  <span className="holographic-text">Why Book With Us?</span>
-                </h3>
-                <div className="space-y-4">
-                  <div className="flex items-center text-gray-300">
-                    <div className="w-8 h-8 rounded-full bg-gradient-to-br from-amber-600 to-yellow-700 flex items-center justify-center mr-4">
-                      <CheckCircle className="h-4 w-4 text-white" />
-                    </div>
-                    <span className="text-lg">Instant confirmation via email</span>
-                  </div>
-                  <div className="flex items-center text-gray-300">
-                    <div className="w-8 h-8 rounded-full bg-gradient-to-br from-orange-600 to-red-700 flex items-center justify-center mr-4">
-                      <CheckCircle className="h-4 w-4 text-white" />
-                    </div>
-                    <span className="text-lg">24-hour reminder notifications</span>
-                  </div>
-                  <div className="flex items-center text-gray-300">
-                    <div className="w-8 h-8 rounded-full bg-gradient-to-br from-yellow-600 to-amber-700 flex items-center justify-center mr-4">
-                      <CheckCircle className="h-4 w-4 text-white" />
-                    </div>
-                    <span className="text-lg">Easy rescheduling options</span>
-                  </div>
-                  <div className="flex items-center text-gray-300">
-                    <div className="w-8 h-8 rounded-full bg-gradient-to-br from-amber-700 to-yellow-800 flex items-center justify-center mr-4">
-                      <CheckCircle className="h-4 w-4 text-white" />
-                    </div>
-                    <span className="text-lg">Premium products included</span>
-                  </div>
-                </div>
-              </div>
+      {/* Mobile-first Booking Section */}
+      <section className="py-8 sm:py-12 lg:py-20 bg-gradient-to-br from-gray-900 to-black">
+        <div className="max-w-6xl mx-auto px-4">
+          {/* Services Section - Mobile First */}
+          <div className="mb-8 sm:mb-12">
+            <div className="mb-6 sm:mb-8 text-center">
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white mb-3 sm:mb-4">
+                Choose Your <span className="text-amber-500">Services</span>
+              </h2>
+              <p className="text-gray-300 text-base sm:text-lg max-w-2xl mx-auto">
+                Select multiple services to create your perfect grooming experience
+              </p>
             </div>
-
-            {/* Enhanced Booking Form */}
-            <div className="animate-fade-in-right">
-              <Card className="border-0 shadow-2xl glass-morphism">
-                <CardHeader className="pb-8">
-                  <div className="flex items-center space-x-4 mb-6">
-                    <div className="w-16 h-16 rounded-full bg-gradient-to-br from-amber-600 to-yellow-700 flex items-center justify-center animate-neon-glow">
-                      <CalendarDays className="h-8 w-8 text-white" />
-                    </div>
-                    <div>
-                      <CardTitle className="text-3xl text-white">
-                        Book Your <span className="holographic-text">Appointment</span>
-                      </CardTitle>
-                      <CardDescription className="text-gray-300 text-lg">
-                        Fill out the form below to schedule your visit
-                      </CardDescription>
-                    </div>
-                  </div>
-                </CardHeader>
-
-                <CardContent>
-                  <form onSubmit={handleSubmit(onSubmit)} className="space-y-8">
-                    {/* Personal Information */}
-                    <div className="space-y-6">
-                      <h3 className="text-xl font-bold text-white flex items-center">
-                        <User className="h-6 w-6 mr-3 text-amber-500" />
-                        Personal Information
-                      </h3>
-                      
-                      <div className="space-y-6">
-                        <div>
-                          <Label htmlFor="customerName" className="text-sm font-medium text-gray-300 mb-2 block">
-                            Full Name *
-                          </Label>
-                          <Input
-                            id="customerName"
-                            {...register('customerName')}
-                            className={`${errors.customerName ? 'border-red-500' : 'border-gray-600'} focus:border-amber-500 focus:ring-amber-500 h-12 text-base bg-gray-800 text-white`}
-                            placeholder="Enter your full name"
-                          />
-                          {errors.customerName && (
-                            <p className="mt-2 text-sm text-red-600 flex items-center">
-                              <AlertCircle className="h-4 w-4 mr-1" />
-                              {errors.customerName.message}
-                            </p>
+            
+            {/* Service Cards - Mobile Optimized */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {services.map((service) => (
+                <Card 
+                  key={service.id} 
+                  className={`cursor-pointer transition-all duration-300 ${
+                    selectedServices.includes(service.id) 
+                      ? 'ring-2 ring-amber-500 bg-amber-50 border-amber-200' 
+                      : 'bg-gray-800 border-gray-700 hover:bg-gray-750'
+                  }`}
+                  onClick={() => toggleService(service.id)}
+                >
+                  <CardHeader className="pb-3">
+                    <div className="flex items-start justify-between">
+                      <div className="flex items-start space-x-3">
+                        <div className={`w-12 h-12 sm:w-14 sm:h-14 rounded-full flex items-center justify-center ${
+                          selectedServices.includes(service.id) 
+                            ? 'bg-amber-500' 
+                            : 'bg-gray-700'
+                        } transition-colors`}>
+                          {selectedServices.includes(service.id) ? (
+                            <CheckCircle className="h-6 w-6 sm:h-7 sm:w-7 text-white" />
+                          ) : (
+                            <Scissors className="h-6 w-6 sm:h-7 sm:w-7 text-gray-300" />
                           )}
                         </div>
-
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                          <div>
-                            <Label htmlFor="email" className="text-sm font-medium text-gray-300 mb-2 block">
-                              Email Address *
-                            </Label>
-                            <Input
-                              id="email"
-                              type="email"
-                              {...register('email')}
-                              className={`${errors.email ? 'border-red-500' : 'border-gray-600'} focus:border-amber-500 focus:ring-amber-500 h-12 text-base bg-gray-800 text-white`}
-                              placeholder="your@email.com"
-                            />
-                            {errors.email && (
-                              <p className="mt-2 text-sm text-red-600 flex items-center">
-                                <AlertCircle className="h-4 w-4 mr-1" />
-                                {errors.email.message}
-                              </p>
-                            )}
-                          </div>
-
-                          <div>
-                            <Label htmlFor="phone" className="text-sm font-medium text-gray-300 mb-2 block">
-                              Phone Number *
-                            </Label>
-                            <Input
-                              id="phone"
-                              type="tel"
-                              {...register('phone')}
-                              className={`${errors.phone ? 'border-red-500' : 'border-gray-600'} focus:border-amber-500 focus:ring-amber-500 h-12 text-base bg-gray-800 text-white`}
-                              placeholder="(555) 123-4567"
-                            />
-                            {errors.phone && (
-                              <p className="mt-2 text-sm text-red-600 flex items-center">
-                                <AlertCircle className="h-4 w-4 mr-1" />
-                                {errors.phone.message}
-                              </p>
-                            )}
-                          </div>
+                        <div className="flex-1 min-w-0">
+                          <CardTitle className={`text-lg sm:text-xl ${
+                            selectedServices.includes(service.id) ? 'text-amber-700' : 'text-white'
+                          }`}>
+                            {service.name}
+                          </CardTitle>
+                          <CardDescription className={`text-sm ${
+                            selectedServices.includes(service.id) ? 'text-amber-600' : 'text-gray-300'
+                          } mt-1`}>
+                            {service.description}
+                          </CardDescription>
                         </div>
                       </div>
                     </div>
+                    <div className="flex items-center justify-between mt-3">
+                      <div className={`text-2xl font-bold ${
+                        selectedServices.includes(service.id) ? 'text-amber-700' : 'text-white'
+                      }`}>
+                        ${service.price}
+                      </div>
+                      <div className="text-sm text-gray-400 flex items-center">
+                        <Clock className="h-3 w-3 mr-1" />
+                        {service.duration_minutes} min
+                      </div>
+                    </div>
+                  </CardHeader>
+                </Card>
+              ))}
+            </div>
 
-                    {/* Service Selection */}
-                    <div className="space-y-6">
-                      <h3 className="text-xl font-bold text-white flex items-center">
-                        <Scissors className="h-6 w-6 mr-3 text-amber-500" />
-                        Service Selection
-                      </h3>
-                      
+            {/* Selected Services Summary - Mobile Optimized */}
+            {selectedServices.length > 0 && (
+              <Card className="mt-6 bg-gradient-to-r from-amber-50 to-yellow-50 border-amber-200">
+                <CardHeader className="pb-3">
+                  <CardTitle className="text-amber-800 flex items-center text-lg sm:text-xl">
+                    <CheckCircle className="h-5 w-5 mr-2" />
+                    Selected Services
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-2 mb-4">
+                    {getSelectedServicesDetails().map((service) => (
+                      <div key={service.id} className="flex justify-between text-sm sm:text-base">
+                        <span className="text-gray-700">{service.name}</span>
+                        <span className="text-amber-700 font-medium">${service.price}</span>
+                      </div>
+                    ))}
+                  </div>
+                  <div className="border-t border-amber-200 pt-3">
+                    <div className="flex justify-between font-bold text-base sm:text-lg">
+                      <span className="text-gray-700">Total: {getTotalDuration()} min</span>
+                      <span className="text-amber-700">${getTotalPrice()}</span>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            )}
+          </div>
+
+          {/* Booking Form - Mobile Optimized */}
+          <Card className="bg-gray-800 border-gray-700">
+            <CardHeader>
+              <div className="flex items-center space-x-3 mb-4">
+                <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-gradient-to-br from-amber-600 to-yellow-700 flex items-center justify-center">
+                  <CalendarDays className="h-6 w-6 sm:h-7 sm:w-7 text-white" />
+                </div>
+                <div>
+                  <CardTitle className="text-xl sm:text-2xl text-white">
+                    Book Your Appointment
+                  </CardTitle>
+                  <CardDescription className="text-gray-300 text-sm sm:text-base">
+                    Fill out the form below to schedule your visit
+                  </CardDescription>
+                </div>
+              </div>
+            </CardHeader>
+
+            <CardContent>
+              <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
+                {/* Personal Information */}
+                <div className="space-y-4">
+                  <h3 className="text-lg sm:text-xl font-bold text-white flex items-center">
+                    <User className="h-5 w-5 mr-2 text-amber-500" />
+                    Personal Information
+                  </h3>
+                  
+                  <div className="space-y-4">
+                    <div>
+                      <Label htmlFor="customerName" className="text-sm font-medium text-gray-300 mb-2 block">
+                        Full Name *
+                      </Label>
+                      <Input
+                        id="customerName"
+                        {...register('customerName')}
+                        className={`${errors.customerName ? 'border-red-500' : 'border-gray-600'} focus:border-amber-500 focus:ring-amber-500 h-12 text-base bg-gray-700 text-white`}
+                        placeholder="Enter your full name"
+                      />
+                      {errors.customerName && (
+                        <p className="mt-1 text-sm text-red-400 flex items-center">
+                          <AlertCircle className="h-4 w-4 mr-1" />
+                          {errors.customerName.message}
+                        </p>
+                      )}
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
-                        <Label className="text-sm font-medium text-gray-300 mb-3 block">
-                          Choose Services * (Select multiple services)
+                        <Label htmlFor="email" className="text-sm font-medium text-gray-300 mb-2 block">
+                          Email Address *
                         </Label>
-                        <div className="mt-3 space-y-3 max-h-64 overflow-y-auto border-2 border-gray-600 rounded-xl p-4 glass-morphism">
-                          {services.map((service) => (
-                                                          <label 
-                                key={service.id}
-                                className="flex items-center space-x-4 cursor-pointer hover:bg-gray-700/50 p-3 rounded-lg transition-colors"
-                              >
-                                <Checkbox
-                                  checked={selectedServices.includes(service.id)}
-                                  onCheckedChange={() => toggleService(service.id)}
-                                  className="w-5 h-5"
-                                />
-                                <div className="flex-1 flex justify-between">
-                                  <span className="text-base font-medium text-white">{service.name}</span>
-                                  <span className="text-base text-amber-500">${service.price} ({service.duration_minutes}min)</span>
-                                </div>
-                              </label>
-                          ))}
-                        </div>
-                        {errors.services && (
-                          <p className="mt-2 text-sm text-red-600 flex items-center">
+                        <Input
+                          id="email"
+                          type="email"
+                          {...register('email')}
+                          className={`${errors.email ? 'border-red-500' : 'border-gray-600'} focus:border-amber-500 focus:ring-amber-500 h-12 text-base bg-gray-700 text-white`}
+                          placeholder="your@email.com"
+                        />
+                        {errors.email && (
+                          <p className="mt-1 text-sm text-red-400 flex items-center">
                             <AlertCircle className="h-4 w-4 mr-1" />
-                            {errors.services.message}
+                            {errors.email.message}
+                          </p>
+                        )}
+                      </div>
+
+                      <div>
+                        <Label htmlFor="phone" className="text-sm font-medium text-gray-300 mb-2 block">
+                          Phone Number *
+                        </Label>
+                        <Input
+                          id="phone"
+                          type="tel"
+                          {...register('phone')}
+                          className={`${errors.phone ? 'border-red-500' : 'border-gray-600'} focus:border-amber-500 focus:ring-amber-500 h-12 text-base bg-gray-700 text-white`}
+                          placeholder="(555) 123-4567"
+                        />
+                        {errors.phone && (
+                          <p className="mt-1 text-sm text-red-400 flex items-center">
+                            <AlertCircle className="h-4 w-4 mr-1" />
+                            {errors.phone.message}
                           </p>
                         )}
                       </div>
                     </div>
+                  </div>
+                </div>
 
-                    {/* Date & Time */}
-                    <div className="space-y-6">
-                      <h3 className="text-xl font-bold text-white flex items-center">
-                        <Clock className="h-6 w-6 mr-3 text-amber-500" />
-                        Date & Time
-                      </h3>
-                      
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        <div>
-                          <Label htmlFor="appointmentDate" className="text-sm font-medium text-gray-300 mb-2 block">
-                            Preferred Date *
-                          </Label>
-                          <Input
-                            id="appointmentDate"
-                            type="date"
-                            {...register('appointmentDate')}
-                            className={`${errors.appointmentDate ? 'border-red-500' : 'border-gray-600'} focus:border-amber-500 focus:ring-amber-500 h-12 text-base bg-gray-800 text-white`}
-                            min={new Date().toISOString().split('T')[0]}
+                {/* Service Selection in Form */}
+                <div className="space-y-4">
+                  <h3 className="text-lg sm:text-xl font-bold text-white flex items-center">
+                    <Scissors className="h-5 w-5 mr-2 text-amber-500" />
+                    Service Selection
+                  </h3>
+                  
+                  <div>
+                    <Label className="text-sm font-medium text-gray-300 mb-3 block">
+                      Choose Services * (Select above or check below)
+                    </Label>
+                    <div className="mt-3 space-y-3 max-h-48 overflow-y-auto border border-gray-600 rounded-lg p-3 bg-gray-700">
+                      {services.map((service) => (
+                        <label 
+                          key={service.id}
+                          className="flex items-center space-x-3 cursor-pointer hover:bg-gray-600 p-2 rounded transition-colors min-h-[44px]"
+                        >
+                          <Checkbox
+                            checked={selectedServices.includes(service.id)}
+                            onCheckedChange={() => toggleService(service.id)}
+                            className="w-5 h-5"
                           />
-                          {errors.appointmentDate && (
-                            <p className="mt-2 text-sm text-red-600 flex items-center">
-                              <AlertCircle className="h-4 w-4 mr-1" />
-                              {errors.appointmentDate.message}
-                            </p>
-                          )}
-                          {/* Closed Day Warning */}
-                          {watchedDate && isDateClosed(watchedDate) && (
-                            <p className="mt-2 text-sm text-yellow-600 flex items-center animate-pulse">
-                              <AlertCircle className="h-4 w-4 mr-1" />
-                              {getClosedDayMessage(watchedDate)}
-                            </p>
-                          )}
-                        </div>
+                          <div className="flex-1 flex flex-col sm:flex-row sm:justify-between sm:items-center">
+                            <span className="text-sm sm:text-base font-medium text-white">{service.name}</span>
+                            <span className="text-sm text-amber-400">${service.price} ({service.duration_minutes}min)</span>
+                          </div>
+                        </label>
+                      ))}
+                    </div>
+                    {errors.services && (
+                      <p className="mt-2 text-sm text-red-400 flex items-center">
+                        <AlertCircle className="h-4 w-4 mr-1" />
+                        {errors.services.message}
+                      </p>
+                    )}
+                  </div>
+                </div>
 
-                        <div>
-                          <Label htmlFor="appointmentTime" className="text-sm font-medium text-gray-300 mb-2 block">
-                            Preferred Time *
-                          </Label>
-                          <select
-                            id="appointmentTime"
-                            {...register('appointmentTime')}
-                            className={`w-full h-12 px-4 py-2 text-base border rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-amber-500 bg-gray-800 text-white ${
-                              errors.appointmentTime ? 'border-red-500' : 'border-gray-600'
-                            }`}
-                          >
-                            <option value="">Select time</option>
-                            {timeSlots.map((time) => (
-                              <option key={time} value={time}>
-                                {time}
-                              </option>
-                            ))}
-                          </select>
-                          {errors.appointmentTime && (
-                            <p className="mt-2 text-sm text-red-600 flex items-center">
-                              <AlertCircle className="h-4 w-4 mr-1" />
-                              {errors.appointmentTime.message}
-                            </p>
-                          )}
-                        </div>
-                      </div>
+                {/* Date & Time */}
+                <div className="space-y-4">
+                  <h3 className="text-lg sm:text-xl font-bold text-white flex items-center">
+                    <Clock className="h-5 w-5 mr-2 text-amber-500" />
+                    Date & Time
+                  </h3>
+                  
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <Label htmlFor="appointmentDate" className="text-sm font-medium text-gray-300 mb-2 block">
+                        Preferred Date *
+                      </Label>
+                      <Input
+                        id="appointmentDate"
+                        type="date"
+                        {...register('appointmentDate')}
+                        className={`${errors.appointmentDate ? 'border-red-500' : 'border-gray-600'} focus:border-amber-500 focus:ring-amber-500 h-12 text-base bg-gray-700 text-white`}
+                        min={new Date().toISOString().split('T')[0]}
+                      />
+                      {errors.appointmentDate && (
+                        <p className="mt-1 text-sm text-red-400 flex items-center">
+                          <AlertCircle className="h-4 w-4 mr-1" />
+                          {errors.appointmentDate.message}
+                        </p>
+                      )}
+                      {watchedDate && isDateClosed(watchedDate) && (
+                        <p className="mt-1 text-sm text-yellow-400 flex items-center">
+                          <AlertCircle className="h-4 w-4 mr-1" />
+                          {getClosedDayMessage(watchedDate)}
+                        </p>
+                      )}
                     </div>
 
-                    <Button 
-                      type="submit" 
-                      disabled={isLoading || selectedServices.length === 0 || (watchedDate ? isDateClosed(watchedDate) : false)}
-                      className="w-full futuristic-button magnetic-hover py-4 text-lg font-bold disabled:opacity-50 disabled:cursor-not-allowed"
-                    >
-                      {isLoading ? (
-                        <div className="flex items-center justify-center">
-                          <div className="loading-dots">Booking your appointment</div>
-                        </div>
-                      ) : (
-                        <div className="flex items-center justify-center">
-                          <Calendar className="mr-3 h-6 w-6" />
-                          Book Appointment {selectedServices.length > 0 && `($${getTotalPrice()})`}
-                        </div>
+                    <div>
+                      <Label htmlFor="appointmentTime" className="text-sm font-medium text-gray-300 mb-2 block">
+                        Preferred Time *
+                      </Label>
+                      <select
+                        id="appointmentTime"
+                        {...register('appointmentTime')}
+                        className={`w-full h-12 px-3 py-2 text-base border rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-amber-500 bg-gray-700 text-white ${
+                          errors.appointmentTime ? 'border-red-500' : 'border-gray-600'
+                        }`}
+                      >
+                        <option value="">Select time</option>
+                        {timeSlots.map((time) => (
+                          <option key={time} value={time}>
+                            {time}
+                          </option>
+                        ))}
+                      </select>
+                      {errors.appointmentTime && (
+                        <p className="mt-1 text-sm text-red-400 flex items-center">
+                          <AlertCircle className="h-4 w-4 mr-1" />
+                          {errors.appointmentTime.message}
+                        </p>
                       )}
-                    </Button>
-                  </form>
-                </CardContent>
-              </Card>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Enhanced Testimonials */}
-      <section className="py-20 bg-gradient-to-br from-gray-900 to-black relative overflow-hidden">
-        <div className="absolute inset-0 particle-background"></div>
-        <div className="absolute inset-0 cyber-grid opacity-30"></div>
-        
-        {/* Floating Neon Elements */}
-        <div className="absolute top-16 left-16 w-4 h-4 bg-yellow-500 rounded-full animate-particle-float opacity-70" />
-        <div className="absolute top-32 right-24 w-3 h-3 bg-orange-500 rounded-full animate-particle-float opacity-60" style={{animationDelay: '1s'}} />
-        <div className="absolute bottom-24 left-12 w-2 h-2 bg-amber-500 rounded-full animate-particle-float opacity-80" style={{animationDelay: '2s'}} />
-        <div className="absolute bottom-32 right-16 w-5 h-5 bg-yellow-600 rounded-full animate-particle-float opacity-50" style={{animationDelay: '3s'}} />
-        
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-gradient-to-br from-yellow-500 to-orange-600 mb-6 animate-rotate-in animate-neon-glow">
-              <Star className="h-8 w-8 text-white" />
-            </div>
-            <h2 className="text-4xl font-bold text-white mb-4 animate-fade-in-scale">
-              What Our <span className="holographic-text">Customers Say</span>
-            </h2>
-            <p className="text-gray-300 text-lg animate-fade-in-up stagger-1">
-              Real reviews from satisfied customers
-            </p>
-          </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {quickTestimonials.map((testimonial, index) => (
-              <Card key={index} className={`magnetic-hover animate-fade-in-scale stagger-${index + 1} border-0 shadow-2xl glass-morphism energy-field neon-border`}>
-                <CardContent className="p-8">
-                  <div className="flex items-center space-x-1 mb-6">
-                    {[...Array(5)].map((_, i) => (
-                      <Star key={i} className="h-5 w-5 text-yellow-400 fill-current animate-pulse" />
-                    ))}
+                    </div>
                   </div>
-                  <p className="text-gray-300 italic mb-6 text-lg">"{testimonial.comment}"</p>
-                  <div className="font-bold text-white text-lg">{testimonial.name}</div>
-                  <div className="text-sm text-cyan-400 font-medium">{testimonial.service}</div>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
+                </div>
+
+                {/* Submit Button */}
+                <Button 
+                  type="submit" 
+                  disabled={isLoading || selectedServices.length === 0 || (watchedDate ? isDateClosed(watchedDate) : false)}
+                  className="w-full h-12 sm:h-14 bg-gradient-to-r from-amber-600 to-yellow-700 hover:from-amber-700 hover:to-yellow-800 text-white text-base sm:text-lg font-bold disabled:opacity-50 disabled:cursor-not-allowed"
+                >
+                  {isLoading ? (
+                    <div className="flex items-center justify-center">
+                      <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-white mr-2"></div>
+                      Booking your appointment...
+                    </div>
+                  ) : (
+                    <div className="flex items-center justify-center">
+                      <Calendar className="mr-2 h-5 w-5" />
+                      Book Appointment {selectedServices.length > 0 && `($${getTotalPrice()})`}
+                    </div>
+                  )}
+                </Button>
+              </form>
+            </CardContent>
+          </Card>
+
+          {/* Mobile-Optimized Testimonials */}
+          <section className="mt-12 sm:mt-16">
+            <div className="text-center mb-8">
+              <h2 className="text-2xl sm:text-3xl font-bold text-white mb-4">
+                What Our <span className="text-amber-500">Customers Say</span>
+              </h2>
+              <p className="text-gray-300 text-base sm:text-lg">
+                Real reviews from satisfied customers
+              </p>
+            </div>
+            
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+              {quickTestimonials.map((testimonial, index) => (
+                <Card key={index} className="bg-gray-800 border-gray-700">
+                  <CardContent className="p-4 sm:p-6">
+                    <div className="flex items-center space-x-1 mb-4">
+                      {[...Array(5)].map((_, i) => (
+                        <Star key={i} className="h-4 w-4 text-yellow-400 fill-current" />
+                      ))}
+                    </div>
+                    <p className="text-gray-300 italic mb-4 text-sm sm:text-base">"{testimonial.comment}"</p>
+                    <div className="font-bold text-white text-sm sm:text-base">{testimonial.name}</div>
+                    <div className="text-xs sm:text-sm text-amber-400 font-medium">{testimonial.service}</div>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </section>
         </div>
       </section>
     </div>
   )
 }
-
-// Services and time slots are now fetched from the database
 
 const quickTestimonials = [
   {

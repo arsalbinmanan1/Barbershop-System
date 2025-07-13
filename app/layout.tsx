@@ -10,6 +10,7 @@ export const metadata: Metadata = {
   title: 'E & E Barbershop - Professional Hair Care Services',
   description: 'Book your appointment at E & E Barbershop for professional haircuts, styling, and grooming services.',
   keywords: 'barbershop, haircut, styling, grooming, appointment booking',
+  viewport: 'width=device-width, initial-scale=1, maximum-scale=1',
 }
 
 export default function RootLayout({
