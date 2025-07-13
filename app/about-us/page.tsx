@@ -13,8 +13,8 @@ interface TeamMember {
 export default function AboutUsPage() {
   return (
     <div className="min-h-screen bg-black overflow-hidden">
-      {/* Hero Section */}
-      <section className="relative min-h-[80vh] flex items-center justify-center image-overlay particle-background">
+      {/* Hero Section - Fixed navbar overlap */}
+      <section className="relative min-h-[80vh] flex items-center justify-center pt-16 sm:pt-20 image-overlay particle-background">
         <Image
           src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2069&q=80"
           alt="Modern barbershop interior"
@@ -28,9 +28,9 @@ export default function AboutUsPage() {
         
         {/* Floating Neon Elements */}
         <div className="absolute top-16 left-16 w-4 h-4 bg-amber-600 rounded-full animate-particle-float opacity-70" />
-        <div className="absolute top-32 right-24 w-3 h-3 bg-yellow-700 rounded-full animate-particle-float opacity-60" style={{animationDelay: '1s'}} />
-        <div className="absolute bottom-24 left-12 w-2 h-2 bg-orange-600 rounded-full animate-particle-float opacity-80" style={{animationDelay: '2s'}} />
-        <div className="absolute bottom-32 right-16 w-5 h-5 bg-amber-700 rounded-full animate-particle-float opacity-50" style={{animationDelay: '3s'}} />
+        <div className="absolute top-32 right-24 w-3 h-3 bg-yellow-700 rounded-full animate-particle-float opacity-60 delay-1s" />
+        <div className="absolute bottom-24 left-12 w-2 h-2 bg-orange-600 rounded-full animate-particle-float opacity-80 delay-2s" />
+        <div className="absolute bottom-32 right-16 w-5 h-5 bg-amber-700 rounded-full animate-particle-float opacity-50 delay-3s" />
         
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-white">
           <div className="animate-float mb-8">
@@ -207,9 +207,9 @@ export default function AboutUsPage() {
         
         {/* Floating Neon Elements */}
         <div className="absolute top-16 left-16 w-4 h-4 bg-purple-500 rounded-full animate-particle-float opacity-70" />
-        <div className="absolute top-32 right-24 w-3 h-3 bg-pink-500 rounded-full animate-particle-float opacity-60" style={{animationDelay: '1s'}} />
-        <div className="absolute bottom-24 left-12 w-2 h-2 bg-cyan-500 rounded-full animate-particle-float opacity-80" style={{animationDelay: '2s'}} />
-        <div className="absolute bottom-32 right-16 w-5 h-5 bg-blue-500 rounded-full animate-particle-float opacity-50" style={{animationDelay: '3s'}} />
+        <div className="absolute top-32 right-24 w-3 h-3 bg-pink-500 rounded-full animate-particle-float opacity-60 delay-1s" />
+        <div className="absolute bottom-24 left-12 w-2 h-2 bg-cyan-500 rounded-full animate-particle-float opacity-80 delay-2s" />
+        <div className="absolute bottom-32 right-16 w-5 h-5 bg-blue-500 rounded-full animate-particle-float opacity-50 delay-3s" />
         
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
@@ -285,11 +285,11 @@ export default function AboutUsPage() {
         
         {/* Enhanced Floating Elements */}
         <div className="absolute top-10 left-10 w-6 h-6 bg-cyan-400 rounded-full animate-particle-float opacity-60" />
-        <div className="absolute top-20 right-20 w-4 h-4 bg-purple-400 rounded-full animate-particle-float opacity-70" style={{animationDelay: '1s'}} />
-        <div className="absolute bottom-20 left-20 w-5 h-5 bg-yellow-400 rounded-full animate-particle-float opacity-80" style={{animationDelay: '2s'}} />
-        <div className="absolute bottom-10 right-10 w-3 h-3 bg-pink-400 rounded-full animate-particle-float opacity-50" style={{animationDelay: '3s'}} />
-        <div className="absolute top-1/2 left-1/4 w-2 h-2 bg-green-400 rounded-full animate-particle-float opacity-40" style={{animationDelay: '4s'}} />
-        <div className="absolute top-1/3 right-1/3 w-3 h-3 bg-orange-400 rounded-full animate-particle-float opacity-50" style={{animationDelay: '5s'}} />
+        <div className="absolute top-20 right-20 w-4 h-4 bg-purple-400 rounded-full animate-particle-float opacity-70 delay-1s" />
+        <div className="absolute bottom-20 left-20 w-5 h-5 bg-yellow-400 rounded-full animate-particle-float opacity-80 delay-2s" />
+        <div className="absolute bottom-10 right-10 w-3 h-3 bg-pink-400 rounded-full animate-particle-float opacity-50 delay-3s" />
+        <div className="absolute top-1/2 left-1/4 w-2 h-2 bg-green-400 rounded-full animate-particle-float opacity-40 delay-4s" />
+        <div className="absolute top-1/3 right-1/3 w-3 h-3 bg-orange-400 rounded-full animate-particle-float opacity-50 delay-5s" />
         
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
