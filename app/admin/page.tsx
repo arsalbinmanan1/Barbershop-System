@@ -80,7 +80,25 @@ export default function AdminDashboardPage() {
         return
       }
 
-      setBookings(data || [])
+      // Fetch services to convert IDs to names
+      const { data: allServices } = await supabase
+        .from('services')
+        .select('id, name')
+        .eq('active', true)
+
+      const serviceMap = new Map(
+        (allServices || []).map(service => [service.id, service.name])
+      )
+
+      // Convert service IDs to names
+      const bookingsWithServiceNames = (data || []).map(booking => ({
+        ...booking,
+        services: booking.services.map((serviceId: string) => 
+          serviceMap.get(serviceId) || serviceId
+        )
+      }))
+
+      setBookings(bookingsWithServiceNames)
     } catch (error) {
       console.error('Error fetching bookings:', error)
     }
