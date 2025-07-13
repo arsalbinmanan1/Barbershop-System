@@ -6,10 +6,28 @@ import { formatDate } from '@/lib/utils'
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json()
-    const { fullName, email, phone, services, preferredDate, preferredTime } = body
+    const { 
+      fullName, 
+      customerName, 
+      email, 
+      phone, 
+      services, 
+      preferredDate, 
+      appointmentDate, 
+      preferredTime, 
+      appointmentTime, 
+      notes, 
+      discountAmount, 
+      isAdminBooking 
+    } = body
+
+    // Handle both customer and admin booking formats
+    const name = fullName || customerName
+    const date = preferredDate || appointmentDate
+    const time = preferredTime || appointmentTime
 
     // Validate required fields
-    if (!fullName || !email || !phone || !services?.length || !preferredDate || !preferredTime) {
+    if (!name || !email || !phone || !services?.length || !date || !time) {
       return NextResponse.json(
         { error: 'Missing required fields' },
         { status: 400 }
@@ -20,13 +38,15 @@ export async function POST(request: NextRequest) {
     const { data: booking, error: bookingError } = await supabase
       .from('bookings')
       .insert({
-        full_name: fullName,
+        full_name: name,
         email,
         phone,
         services,
-        preferred_date: preferredDate,
-        preferred_time: preferredTime,
-        status: 'pending'
+        preferred_date: date,
+        preferred_time: time,
+        status: 'pending',
+        notes: notes || null,
+        discount_amount: discountAmount || 0
       })
       .select()
       .single()
@@ -39,26 +59,29 @@ export async function POST(request: NextRequest) {
       )
     }
 
-    // Send booking confirmation email
-    try {
-      const appointmentDate = formatDate(new Date(preferredDate))
-      
-      await sendBookingConfirmation(email, {
-        customerName: fullName,
-        appointmentDate,
-        appointmentTime: preferredTime,
-        services
-      })
-    } catch (emailError) {
-      console.error('Error sending booking confirmation email:', emailError)
-      // Don't fail the booking if email fails
+    // Send booking confirmation email (skip for admin bookings as they're walk-ins)
+    if (!isAdminBooking) {
+      try {
+        const appointmentDate = formatDate(new Date(date))
+        
+        await sendBookingConfirmation(email, {
+          customerName: name,
+          appointmentDate,
+          appointmentTime: time,
+          services
+        })
+      } catch (emailError) {
+        console.error('Error sending booking confirmation email:', emailError)
+        // Don't fail the booking if email fails
+      }
     }
 
     return NextResponse.json({
       success: true,
       booking: {
         id: booking.id,
-        status: booking.status
+        status: booking.status,
+        isAdminBooking: isAdminBooking || false
       }
     })
 

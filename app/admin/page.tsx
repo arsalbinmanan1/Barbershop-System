@@ -3,10 +3,11 @@
 import { useState, useEffect } from 'react'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
-import { Calendar, DollarSign, Users, Clock, CheckCircle, XCircle, AlertCircle } from 'lucide-react'
+import { Calendar, DollarSign, Users, Clock, CheckCircle, XCircle, AlertCircle, UserPlus, Zap } from 'lucide-react'
 import { createSupabaseClient } from '@/lib/supabase'
 import { formatCurrency } from '@/lib/utils'
 import { AdminLayout } from '@/components/AdminLayout'
+import Link from 'next/link'
 
 interface Booking {
   id: string
@@ -370,6 +371,41 @@ export default function AdminDashboardPage() {
                 </CardContent>
               </Card>
             </div>
+
+            {/* Quick Actions */}
+            <Card className="hover-lift">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <Zap className="h-5 w-5 text-amber-600" />
+                  Quick Actions
+                </CardTitle>
+                <CardDescription>
+                  Common tasks to help you manage your barbershop
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <div className="flex flex-wrap gap-3">
+                  <Link href="/admin/bookings/create">
+                    <Button className="bg-blue-600 hover:bg-blue-700">
+                      <UserPlus className="h-4 w-4 mr-2" />
+                      Create Walk-in Booking
+                    </Button>
+                  </Link>
+                  <Link href="/admin/bookings">
+                    <Button variant="outline">
+                      <Calendar className="h-4 w-4 mr-2" />
+                      View All Bookings
+                    </Button>
+                  </Link>
+                  <Link href="/admin/customers">
+                    <Button variant="outline">
+                      <Users className="h-4 w-4 mr-2" />
+                      Manage Customers
+                    </Button>
+                  </Link>
+                </div>
+              </CardContent>
+            </Card>
           </>
         )}
 

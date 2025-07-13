@@ -15,7 +15,8 @@ import {
   Menu, 
   X,
   Download,
-  UserCheck
+  UserCheck,
+  UserPlus
 } from 'lucide-react'
 
 interface AdminLayoutProps {
@@ -68,6 +69,12 @@ export function AdminLayout({ children }: AdminLayoutProps) {
       href: '/admin/bookings',
       icon: Calendar,
       current: pathname === '/admin/bookings'
+    },
+    {
+      name: 'Create Booking',
+      href: '/admin/bookings/create',
+      icon: UserPlus,
+      current: pathname === '/admin/bookings/create'
     },
     {
       name: 'Customers',

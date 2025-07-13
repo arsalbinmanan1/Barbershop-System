@@ -5,9 +5,10 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
-import { Calendar, Users, Clock, CheckCircle, XCircle, AlertCircle, DollarSign, Mail, Printer, Search, Filter } from 'lucide-react'
+import { Calendar, Users, Clock, CheckCircle, XCircle, AlertCircle, DollarSign, Mail, Printer, Search, Filter, UserPlus } from 'lucide-react'
 import { AdminLayout } from '@/components/AdminLayout'
 import { formatCurrency } from '@/lib/utils'
+import Link from 'next/link'
 
 interface Booking {
   id: string
@@ -242,6 +243,12 @@ export default function BookingsPage() {
             <p className="text-gray-600">Manage all customer appointments and bookings</p>
           </div>
           <div className="flex gap-2">
+            <Link href="/admin/bookings/create">
+              <Button className="bg-blue-600 hover:bg-blue-700">
+                <UserPlus className="h-4 w-4 mr-2" />
+                Create Booking
+              </Button>
+            </Link>
             <Button onClick={fetchBookings} variant="outline">
               Refresh
             </Button>
