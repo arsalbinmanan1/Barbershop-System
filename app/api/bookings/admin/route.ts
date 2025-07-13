@@ -130,32 +130,34 @@ export async function GET(request: NextRequest) {
     }
 
     // Fetch all services once with caching to avoid N+1 queries
-    let servicePriceMap = apiCache.get<Map<string, number>>(CACHE_KEYS.SERVICES)
+    let serviceMap = apiCache.get<Map<string, {name: string, price: number}>>(CACHE_KEYS.SERVICES)
     
-    if (!servicePriceMap) {
+    if (!serviceMap) {
       const { data: allServices } = await supabase
         .from('services')
-        .select('name, price')
+        .select('id, name, price')
         .eq('active', true)
       
-      // Create a service price lookup map
-      servicePriceMap = new Map(
-        (allServices || []).map(service => [service.name, service.price])
+      // Create a service lookup map by ID
+      serviceMap = new Map(
+        (allServices || []).map(service => [service.id, { name: service.name, price: service.price }])
       )
       
       // Cache for 10 minutes (services don't change frequently)
-      apiCache.set(CACHE_KEYS.SERVICES, servicePriceMap, 10)
+      apiCache.set(CACHE_KEYS.SERVICES, serviceMap, 10)
     }
 
     // Calculate service totals for each booking (much faster now)
     const bookingsWithTotals = (bookings || []).map((booking) => {
       let subtotal = 0
+      const serviceNames: string[] = []
       
-      // Get service prices from the lookup map (O(1) instead of O(n) queries)
-      for (const serviceName of booking.services) {
-        const price = servicePriceMap.get(serviceName)
-        if (price) {
-          subtotal += price
+      // Get service prices and names from the lookup map (O(1) instead of O(n) queries)
+      for (const serviceId of booking.services) {
+        const service = serviceMap.get(serviceId)
+        if (service) {
+          subtotal += service.price
+          serviceNames.push(service.name)
         }
       }
       
@@ -164,6 +166,7 @@ export async function GET(request: NextRequest) {
       
       return {
         ...booking,
+        services: serviceNames, // Replace IDs with names for display
         subtotal, // Original price before discount
         total,    // Final price after discount
         isPastDue: new Date(booking.preferred_date) < new Date() && booking.status === 'pending'

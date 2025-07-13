@@ -59,8 +59,11 @@ export async function POST(request: NextRequest) {
       )
     }
 
-    // Send booking confirmation email (skip for admin bookings as they're walk-ins)
-    if (!isAdminBooking) {
+    // Send booking confirmation email 
+    // Note: You can set sendEmail to true if you want emails sent for walk-in bookings too
+    const shouldSendEmail = !isAdminBooking // Change this to `true` if you want emails for all bookings
+    
+    if (shouldSendEmail) {
       try {
         const appointmentDate = formatDate(new Date(date))
         
