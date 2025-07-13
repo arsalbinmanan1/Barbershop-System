@@ -436,7 +436,6 @@ export default function AdminCreateBookingPage() {
                         <div className="flex items-center space-x-3">
                           <Checkbox
                             checked={selectedServices.includes(service.id)}
-                            onChange={() => toggleService(service.id)}
                           />
                           <div>
                             <h3 className="font-medium text-gray-900">{service.name}</h3>
