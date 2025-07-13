@@ -51,6 +51,7 @@ export default function BookPage() {
   const [workingHours, setWorkingHours] = useState<WorkingHour[]>([])
   const [timeSlots, setTimeSlots] = useState<string[]>([])
   const [isLoadingData, setIsLoadingData] = useState(true)
+  const [loadingError, setLoadingError] = useState<string | null>(null)
 
   const { register, handleSubmit, formState: { errors }, reset, setValue, watch } = useForm<BookingFormData>({
     resolver: zodResolver(bookingSchema),
@@ -75,24 +76,53 @@ export default function BookPage() {
 
   const fetchData = async () => {
     setIsLoadingData(true)
+    setLoadingError(null)
+    
     try {
+      let hasErrors = false
+      let errorMessages: string[] = []
+
       // Fetch services
+      console.log('Fetching services...')
       const servicesResponse = await fetch('/api/services')
+      console.log('Services response status:', servicesResponse.status)
+      
       if (servicesResponse.ok) {
         const servicesData = await servicesResponse.json()
+        console.log('Services data:', servicesData)
         const activeServices = servicesData.services?.filter((service: Service) => service.active) || []
         setServices(activeServices)
+        console.log('Active services:', activeServices.length)
+      } else {
+        hasErrors = true
+        const errorData = await servicesResponse.text()
+        console.error('Services API error:', errorData)
+        errorMessages.push(`Services: ${servicesResponse.status} - ${errorData}`)
       }
 
       // Fetch working hours
+      console.log('Fetching working hours...')
       const workingHoursResponse = await fetch('/api/working-hours')
+      console.log('Working hours response status:', workingHoursResponse.status)
+      
       if (workingHoursResponse.ok) {
         const workingHoursData = await workingHoursResponse.json()
+        console.log('Working hours data:', workingHoursData)
         setWorkingHours(workingHoursData.workingHours || [])
         generateTimeSlots(workingHoursData.workingHours || [])
+      } else {
+        hasErrors = true
+        const errorData = await workingHoursResponse.text()
+        console.error('Working hours API error:', errorData)
+        errorMessages.push(`Working Hours: ${workingHoursResponse.status} - ${errorData}`)
+      }
+
+      if (hasErrors) {
+        setLoadingError(errorMessages.join('; '))
       }
     } catch (error) {
       console.error('Error fetching data:', error)
+      setLoadingError(`Network error: ${error instanceof Error ? error.message : 'Unknown error'}`)
     } finally {
       setIsLoadingData(false)
     }
@@ -268,6 +298,33 @@ export default function BookPage() {
           </div>
           <h2 className="text-xl sm:text-2xl font-bold text-white mb-2">Loading Services...</h2>
           <p className="text-gray-300">Please wait while we fetch available services and time slots</p>
+        </div>
+      </div>
+    )
+  }
+
+  if (loadingError) {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-gray-900 to-black flex items-center justify-center p-4">
+        <div className="text-center max-w-md">
+          <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-gradient-to-br from-red-600 to-red-700 mb-4">
+            <AlertCircle className="h-8 w-8 text-white" />
+          </div>
+          <h2 className="text-xl sm:text-2xl font-bold text-white mb-2">Unable to Load Services</h2>
+          <p className="text-gray-300 mb-4">We're having trouble connecting to our booking system. This might be due to a configuration issue.</p>
+          <details className="text-left bg-gray-800 rounded-lg p-4 mb-4">
+            <summary className="text-amber-400 cursor-pointer">Technical Details</summary>
+            <pre className="text-red-300 text-sm mt-2 whitespace-pre-wrap break-words">{loadingError}</pre>
+          </details>
+          <Button 
+            onClick={() => {
+              setLoadingError(null)
+              fetchData()
+            }}
+            className="bg-gradient-to-r from-amber-600 to-yellow-700 hover:from-amber-700 hover:to-yellow-800"
+          >
+            Try Again
+          </Button>
         </div>
       </div>
     )
