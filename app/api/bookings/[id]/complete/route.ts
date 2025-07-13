@@ -85,6 +85,21 @@ export async function POST(
       const appointmentDate = formatDate(new Date(booking.preferred_date))
       const invoiceNumber = `INV-${invoice.id.slice(-8).toUpperCase()}`
       
+      // Fetch services to convert IDs to names
+      const { data: allServices } = await supabase
+        .from('services')
+        .select('id, name')
+        .eq('active', true)
+
+      const serviceMap = new Map(
+        (allServices || []).map(service => [service.id, service.name])
+      )
+
+      // Convert service IDs to names
+      const serviceNames = booking.services.map((serviceId: string) => 
+        serviceMap.get(serviceId) || serviceId
+      )
+      
       // Parse service items from invoice
       const items = invoice.items.map((item: any) => ({
         service: item.service_name,
@@ -96,7 +111,7 @@ export async function POST(
         customerName: booking.customers.full_name,
         appointmentDate,
         appointmentTime: booking.preferred_time,
-        services: booking.services,
+        services: serviceNames, // Use converted service names instead of IDs
         invoiceData: {
           invoiceNumber,
           items,
