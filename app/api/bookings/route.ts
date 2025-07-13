@@ -63,11 +63,29 @@ export async function POST(request: NextRequest) {
     try {
       const appointmentDate = formatDate(new Date(date))
       
+      // Convert service IDs to names for email display
+      let serviceNames = services
+      if (isAdminBooking) {
+        // For admin bookings, services contains IDs, need to convert to names
+        const { data: allServices } = await supabase
+          .from('services')
+          .select('id, name')
+          .eq('active', true)
+
+        const serviceMap = new Map(
+          (allServices || []).map(service => [service.id, service.name])
+        )
+
+        serviceNames = services.map((serviceId: string) => 
+          serviceMap.get(serviceId) || serviceId
+        )
+      }
+      
       await sendBookingConfirmation(email, {
         customerName: name,
         appointmentDate,
         appointmentTime: time,
-        services
+        services: serviceNames
       })
     } catch (emailError) {
       console.error('Error sending booking confirmation email:', emailError)
