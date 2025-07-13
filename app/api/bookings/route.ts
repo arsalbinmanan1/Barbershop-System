@@ -59,24 +59,19 @@ export async function POST(request: NextRequest) {
       )
     }
 
-    // Send booking confirmation email 
-    // Note: You can set sendEmail to true if you want emails sent for walk-in bookings too
-    const shouldSendEmail = !isAdminBooking // Change this to `true` if you want emails for all bookings
-    
-    if (shouldSendEmail) {
-      try {
-        const appointmentDate = formatDate(new Date(date))
-        
-        await sendBookingConfirmation(email, {
-          customerName: name,
-          appointmentDate,
-          appointmentTime: time,
-          services
-        })
-      } catch (emailError) {
-        console.error('Error sending booking confirmation email:', emailError)
-        // Don't fail the booking if email fails
-      }
+    // Send booking confirmation email for all bookings (including walk-ins)
+    try {
+      const appointmentDate = formatDate(new Date(date))
+      
+      await sendBookingConfirmation(email, {
+        customerName: name,
+        appointmentDate,
+        appointmentTime: time,
+        services
+      })
+    } catch (emailError) {
+      console.error('Error sending booking confirmation email:', emailError)
+      // Don't fail the booking if email fails
     }
 
     return NextResponse.json({
