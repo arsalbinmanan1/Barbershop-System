@@ -1,6 +1,6 @@
 # E & E Barbershop Automation System
 
-A complete full-stack web application for barbershop automation, built with Next.js, Supabase, and Resend. This system handles customer bookings, appointment management, email automation, and invoice generation.
+A complete full-stack web application for barbershop automation, built with Next.js, Supabase. This system handles customer bookings, appointment management, email automation, and invoice generation.
 
 ## 🚀 Features
 
